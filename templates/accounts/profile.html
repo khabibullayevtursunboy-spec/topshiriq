@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+
+{% block content %}
+    <h2>Profil</h2>
+    <p>Email: {{ user.email }}</p>
+    <p>Username: {{ user.username }}</p>
+    <p>Ism: {{ user.first_name }}</p>
+    <p>Familiya: {{ user.last_name }}</p>
+    <p>Telefon: {{ user.phone_number }}</p>
+    <p>Rol: {{ user.role }}</p>
+    <p>Ro'yxatdan o'tgan: {{ user.date_joined }}</p>
+{% endblock %}
+</body>
+</html>

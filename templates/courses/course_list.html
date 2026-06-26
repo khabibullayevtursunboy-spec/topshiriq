@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Kurslar</h2>
+    {% if user.role == 'teacher' %}
+        <a href="{% url 'course_create' %}">+ Kurs qo'shish</a>
+    {% endif %}
+
+    {% for course in courses %}
+        <div>
+            <h3>{{ course.title }}</h3>
+            <p>{{ course.description }}</p>
+            <p>Yaratgan: {{ course.created_by.username }}</p>
+        </div>
+    {% empty %}
+        <p>Hozircha kurslar yo'q</p>
+    {% endfor %}
+{% endblock %}
